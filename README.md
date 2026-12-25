@@ -13,7 +13,10 @@
 
 <p align="center"><strong>AI 都替你干活了，你怎么还没睡？</strong></p>
 
-<p align="center"><a href="https://wmzfighting.github.io/bsti-bigsleep/"><strong>▶ 在线测试</strong></a></p>
+<p align="center">
+  <a href="https://gicp.fun/s/89q167"><strong>▶ 在线测试（国内入口）</strong></a><br>
+  <a href="https://wmzfighting.github.io/bsti-bigsleep/">备用入口 · GitHub Pages</a>
+</p>
 
 > 把更好的身体留给更强的模型。  
 > —— 大睡理论
