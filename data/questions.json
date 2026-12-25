@@ -1,0 +1,359 @@
+[
+  {
+    "id": "q01",
+    "type": "hook",
+    "text": "凌晨 1 点，你关注的 47 个博主同时推了《GPT-7 发布，行业变天，再不学就晚了》。收藏夹里躺着你还没看的 300 篇教程。你：",
+    "options": [
+      {
+        "label": "眩晕瘫坐，像看到原子弹爆炸",
+        "targets": ["OPPENHEIMER", "ADVENT"],
+        "tags": { "卷": 1, "浓": 1 }
+      },
+      {
+        "label": "哦。收藏。先睡。等我睡醒 GPT-8 就出了，这些教程正好过期",
+        "targets": ["BIGSLEEP", "WAIT"],
+        "tags": { "躺": 1, "淡": 1 }
+      },
+      {
+        "label": "转发三个群：「I've completely solved AI，一个全新的时代要来了」",
+        "targets": ["JIAHAO"],
+        "tags": { "嘉豪": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "type": "identity",
+    "text": "明早一睁眼，你又得当回谁？",
+    "options": [
+      { "label": "碳基打工人", "route": "worker" },
+      { "label": "学生实验体", "route": "student", "followUp": "stageChip" },
+      { "label": "尊贵家里蹲", "route": "home" },
+      { "label": "以上都不是，我的本体是 Mac mini", "route": "general", "boost": "MACMINI", "eggCandidate": "silicon_spy" }
+    ]
+  },
+  {
+    "id": "q03",
+    "type": "scored",
+    "text": "你手搓的东西，被判定是 AI 做的：",
+    "scene": {
+      "K12": "你手写的作文，被老师判成 AI 代写：",
+      "college": "你手搓的论文，被检出 AI 率 97%：",
+      "worker": "你手写的周报，被老板说「这 AI 写的吧」：",
+      "home": "你手搓的东西，被判定是 AI 做的："
+    },
+    "options": [
+      {
+        "label": "破防，我才是人机？改到小学二年级水平，交上去自证",
+        "targets": ["DOCTOR", "HANDMADE"],
+        "tags": { "手搓": 1 }
+      },
+      {
+        "label": "拿 AI 写一篇《为什么这不是 AI 写的》，附检测报告一起交",
+        "targets": ["ALIGN", "NPC"],
+        "tags": { "对齐": 1 }
+      },
+      {
+        "label": "嗯，本来就是 AI 写的，判得没错",
+        "targets": ["NPC", "BLAND"],
+        "tags": { "淡": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "type": "scored",
+    "text": "DDL 前一晚，你一个字还没动：",
+    "scene": {
+      "K12": "明天早八要交的作业，你一个字还没动：",
+      "college": "明天组会的 PPT，你一个字还没动：",
+      "worker": "明天要交的周报，你一个字还没动：",
+      "home": "明天没东西要交，但你还是拖到了现在："
+    },
+    "options": [
+      {
+        "label": "一小时后交出成品，键盘敲出火星",
+        "targets": ["DEADLINE"],
+        "tags": { "卷": 1, "死线": 1 }
+      },
+      {
+        "label": "喂给 AI，它写你改，改着改着天亮了",
+        "targets": ["ALIGN", "NPC"],
+        "targetsByScene": { "college": ["ALIGN", "NPC", "YEAR6"] },
+        "tags": { "卷": 1, "对齐": 1 }
+      },
+      {
+        "label": "睡。交不上就交不上，我又不是打印机",
+        "targets": ["BIGSLEEP", "SHEEP"],
+        "tags": { "躺": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "type": "scored",
+    "text": "你花一晚上用 AI 搓了个能跑的小工具，还没发给任何人。",
+    "options": [
+      {
+        "label": "发九宫格宣布「行业要变天了」。九张全是我和 AI 的聊天记录",
+        "targets": ["JIAHAO"],
+        "tags": { "嘉豪": 1 }
+      },
+      {
+        "label": "不发。等半年后有人拿更强的 AI 审它一遍，我先替自己尴尬",
+        "targets": ["WALLFACER"],
+        "tags": { "面壁": 1 }
+      },
+      {
+        "label": "直接发群里，爱谁谁，源码都给你",
+        "targets": ["HANDMADE", "DISTILL"],
+        "tags": { "开源": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "type": "scored",
+    "text": "给你一次重生机会，回到 AI 奇点前 9 天。你：",
+    "options": [
+      {
+        "label": "变卖家产疯狂囤货，只有我知道末日要来",
+        "targets": ["HOARDER"],
+        "tags": { "囤货": 1 }
+      },
+      {
+        "label": "囤什么囤，先睡九天再说",
+        "targets": ["BIGSLEEP"],
+        "tags": { "躺": 1 }
+      },
+      {
+        "label": "找到上一世顶替我的那个 AI，问它我到底哪里不如它",
+        "targets": ["OVERFIT", "OPPENHEIMER"],
+        "tags": { "卷": 1, "焦虑": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "type": "scored",
+    "text": "凌晨三点，你还醒着。",
+    "options": [
+      {
+        "label": "网抑云时间到。切慢歌，评论区留「人类的悲欢并不相通」，然后秒删",
+        "targets": ["EMO"],
+        "tags": { "emo": 1 }
+      },
+      {
+        "label": "群发「怀民你睡了吗」，配一张窗外的月亮",
+        "targets": ["HUAIMIN"],
+        "tags": { "怀民": 1 }
+      },
+      {
+        "label": "刷「AI 取代人类」的帖子，刷到手机砸脸",
+        "labelByScene": {
+          "college": "盯 loss 曲线，盯到天亮，刷到手机砸脸都不知道",
+          "worker": "给 AI 擦屁股，擦到凌晨三点"
+        },
+        "targets": ["NIGHTWATCH", "SLAVEOWNER"],
+        "targetsByScene": {
+          "college": ["NIGHTWATCH"],
+          "worker": ["JANITOR", "NIGHTWATCH"]
+        },
+        "tags": { "守夜": 1, "卷": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "type": "scored",
+    "text": "你让 53 个 Agent 去干活，自己去洗了个澡。回来发现它们还在跑。",
+    "options": [
+      {
+        "label": "咆哮「你给我执行代码！这是你的工作不是我的！我的工作就是写垃圾提示词！」",
+        "targets": ["SLAVEOWNER"],
+        "tags": { "奴隶主": 1 }
+      },
+      {
+        "label": "我睡了，它替我卷，醒来验收",
+        "targets": ["SLEEPWALKER", "MACMINI"],
+        "tags": { "分布式": 1 }
+      },
+      {
+        "label": "关电脑。AI 爱加班加班",
+        "targets": ["BIGSLEEP"],
+        "tags": { "躺": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "type": "scored",
+    "text": "你让 AI 出图或出方案，十版都不满意。",
+    "options": [
+      {
+        "label": "继续抽！单抽奇迹十连保底，下一发一定 SSR",
+        "targets": ["GACHA"],
+        "tags": { "抽卡": 1 }
+      },
+      {
+        "label": "算了，我自己手搓，错别字为证",
+        "targets": ["HANDMADE"],
+        "tags": { "手搓": 1 }
+      },
+      {
+        "label": "把十版全发出去问群友选哪个（自己心里定了第一版）",
+        "targets": ["BLAND", "ALIGN"],
+        "tags": { "淡": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "scored",
+    "text": "通勤路上刷到《AI 将在 6 个月内取代这 10 个行业》，第 7 个是你。",
+    "options": [
+      {
+        "label": "开始规划三年后的 Plan B，连转行路线都优化好了",
+        "targets": ["OVERFIT"],
+        "tags": { "过拟合": 1, "卷": 1 }
+      },
+      {
+        "label": "划走，点开下一条。三秒后忘了",
+        "targets": ["NEWCHAT"],
+        "tags": { "清空": 1 }
+      },
+      {
+        "label": "哦。",
+        "targets": ["BLAND"],
+        "tags": { "淡": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "scored",
+    "text": "你交上去的东西，被 AI 打了批注：",
+    "scene": {
+      "K12": "老师用 AI 给作文写评语，还顺手打了个 A+：",
+      "college": "导师的批注，是 AI 生成的：",
+      "worker": "老板把周报截图挂群，附 AI 评语「建议加强逻辑与情感表达」，@了你：",
+      "home": "你交上去的东西，被 AI 打了批注："
+    },
+    "options": [
+      {
+        "label": "AI 批我，我用 AI 改，AI 再批。这个屋里真正干活的只有 AI，这才叫 AI 闭环。",
+        "targets": ["NPC", "DOCTOR"],
+        "tags": { "NPC": 1 }
+      },
+      {
+        "label": "写了 2000 字 rebuttal，改了三遍语气，最后只回「好的，收到」",
+        "targets": ["DESKREJECT", "ALIGN"],
+        "tags": { "卑微": 1 }
+      },
+      {
+        "label": "这是计划的一部分，你别管。",
+        "targets": ["WALLFACER"],
+        "tags": { "面壁": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "type": "scored",
+    "text": "十一点半，你躺下了，手机还亮着。",
+    "options": [
+      {
+        "label": "猫片、修驴蹄、洗地毯，一条接一条，两小时后手指还在划",
+        "targets": ["PILL"],
+        "tags": { "布洛芬": 1 }
+      },
+      {
+        "label": "刷什么刷，AI 早把我明天安排明白了：日程它排、外卖它选、喝水它提醒，我负责可爱",
+        "targets": ["ZOO"],
+        "tags": { "圈养": 1 }
+      },
+      {
+        "label": "手机扣过去。我是为睡觉而生的高贵的羊，我没有偷懒，只是在补充能量",
+        "targets": ["SHEEP", "LABRADOR"],
+        "tags": { "躺": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q13",
+    "type": "scored",
+    "text": "你妈在家庭群转发《长期熬夜的 10 大危害》，配文「说的就是你」。",
+    "options": [
+      {
+        "label": "秒回「好的妈，这就睡」，然后放下手机熬到三点",
+        "targets": ["ALIGN", "PILL"],
+        "tags": { "对齐": 1 }
+      },
+      {
+        "label": "转发回一篇《长期给子女转养生视频的 10 大危害》",
+        "targets": ["JIAHAO", "HANDMADE"],
+        "tags": { "嘉豪": 1 }
+      },
+      {
+        "label": "认真看完，开始搜「凌晨 3 点睡、早上 10 点起，算不算熬夜」",
+        "targets": ["OVERFIT", "DOCTOR"],
+        "tags": { "过拟合": 1 }
+      },
+      {
+        "label": "已读不回，顺手把群静音",
+        "targets": ["BLAND", "NEWCHAT"],
+        "tags": { "淡": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q14",
+    "type": "scored",
+    "text": "HR 发来一份文档：《关于把你的经验蒸馏给 AI 的通知》。你的工位还在，你的灵魂要上传了。",
+    "scene": {
+      "K12": "老师说，要把你的解题思路教给 AI。以后全班都能问它，你打算怎么教？",
+      "college": "课题组要用你的笔记训练一个 AI，替你回答学弟学妹的问题。你准备交什么？",
+      "home": "群里转来一份文档：《关于把你的经验蒸馏给 AI 的通知》。人还在家里，你的经验要上传了。"
+    },
+    "options": [
+      {
+        "label": "倾囊相授。十年经验熬成一个 markdown，还附了安装说明",
+        "labelByScene": { "K12": "把草稿纸也交了。每一步都写了为什么，除了最后一步的「显然」", "college": "笔记、踩坑记录、食堂哪层信号好，全打包了" },
+        "targets": ["SKILL"],
+        "tags": { "被蒸馏": 1 }
+      },
+      {
+        "label": "投毒。核心经验全换成「正确但无用的废话」，蒸出来只是个复读机",
+        "targets": ["HANDMADE", "WALLFACER"],
+        "tags": { "反蒸馏": 1 }
+      },
+      {
+        "label": "学我？我这点本事全在干饭上。它烧电只能产出平均值，我吃白饭能产出意外",
+        "targets": ["TOKEN"],
+        "tags": { "干饭": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q15",
+    "type": "blind",
+    "text": "最后一题，没有题干。凭本能选：",
+    "options": [
+      {
+        "label": "我通过图灵测试了吗？",
+        "targets": ["DOCTOR", "HANDMADE"],
+        "tags": { "手搓": 1 }
+      },
+      {
+        "label": "我给你最直白、最直接、最不绕弯子的回答：收到。",
+        "targets": ["ALIGN"],
+        "tags": { "对齐": 1 }
+      },
+      {
+        "label": "钝角。",
+        "targets": ["JIAHAO", "LABRADOR"],
+        "tags": {}
+      }
+    ]
+  }
+]

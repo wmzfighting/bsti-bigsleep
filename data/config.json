@@ -1,0 +1,338 @@
+{
+  "brand": {
+    "code": "BSTI",
+    "tagline": "大睡人格测试"
+  },
+  "landing": {
+    "headline": [
+      "AI 都替你干活了",
+      "你怎么还没睡？"
+    ],
+    "examples": [
+      "WAIT",
+      "SLEEPWALKER",
+      "HUAIMIN",
+      "HANDMADE",
+      "NEWCHAT"
+    ],
+    "next": "换一个",
+    "cta": "测测我是哪种",
+    "footnote": "15 题，约 2–3 分钟 · 纯属娱乐",
+    "methodLink": "这怎么算的？"
+  },
+  "quiz": {
+    "progress": "第 {i} / {n} 题",
+    "typeLabels": {
+      "hook": "先来一题",
+      "identity": "关于你",
+      "scored": "凭直觉选",
+      "blind": "盲选"
+    },
+    "stageTitle": "你现在在哪一档？",
+    "stageSub": "好让我们知道，该把谁写进题里。",
+    "stageHint": "小初高共用一套题，大学和硕博另配一套。",
+    "identityHint": "后面的题会跟着变，什么人格都有机会抽到。",
+    "stageBack": "返回",
+    "stageChips": [
+      "小学",
+      "初中",
+      "高中",
+      "大学",
+      "硕博"
+    ],
+    "stageToScene": {
+      "小学": "K12",
+      "初中": "K12",
+      "高中": "K12",
+      "大学": "college",
+      "硕博": "college"
+    },
+    "unfinishedToast": "全选完才会放行。世界已经够乱了，起码把题做完整。",
+    "backLabel": "上一题"
+  },
+  "scoring": {
+    "topN": 3,
+    "fallback": "SHEEP",
+    "directHitWeight": 3,
+    "tagWeight": 0.8,
+    "boostFactor": 1.4,
+    "matchBase": 58,
+    "matchSpan": 40,
+    "matchMin": 62,
+    "matchMax": 99,
+    "repeatFactor": 0.35,
+    "specificityFactor": 0.6
+  },
+  "tagAffinity": {
+    "卷": [
+      "OPPENHEIMER",
+      "ADVENT",
+      "DEADLINE",
+      "NIGHTWATCH",
+      "SLAVEOWNER",
+      "YEAR6",
+      "OVERFIT",
+      "DOCTOR",
+      "JANITOR"
+    ],
+    "浓": [
+      "OPPENHEIMER",
+      "DEADLINE",
+      "NIGHTWATCH"
+    ],
+    "躺": [
+      "BIGSLEEP",
+      "WAIT",
+      "SHEEP",
+      "LABRADOR",
+      "ZOO",
+      "SLEEPWALKER"
+    ],
+    "淡": [
+      "BLAND",
+      "NEWCHAT",
+      "WAIT"
+    ],
+    "嘉豪": [
+      "JIAHAO",
+      "HANDMADE"
+    ],
+    "手搓": [
+      "DOCTOR",
+      "HANDMADE"
+    ],
+    "对齐": [
+      "ALIGN",
+      "NPC",
+      "PILL"
+    ],
+    "死线": [
+      "DEADLINE"
+    ],
+    "面壁": [
+      "WALLFACER"
+    ],
+    "开源": [
+      "HANDMADE",
+      "DISTILL"
+    ],
+    "囤货": [
+      "HOARDER"
+    ],
+    "焦虑": [
+      "OVERFIT",
+      "OPPENHEIMER"
+    ],
+    "emo": [
+      "EMO"
+    ],
+    "怀民": [
+      "HUAIMIN"
+    ],
+    "守夜": [
+      "NIGHTWATCH"
+    ],
+    "奴隶主": [
+      "SLAVEOWNER"
+    ],
+    "分布式": [
+      "SLEEPWALKER",
+      "MACMINI"
+    ],
+    "抽卡": [
+      "GACHA"
+    ],
+    "过拟合": [
+      "OVERFIT"
+    ],
+    "清空": [
+      "NEWCHAT"
+    ],
+    "NPC": [
+      "NPC",
+      "DOCTOR"
+    ],
+    "卑微": [
+      "DESKREJECT",
+      "ALIGN"
+    ],
+    "布洛芬": [
+      "PILL"
+    ],
+    "圈养": [
+      "ZOO"
+    ],
+    "被蒸馏": [
+      "SKILL"
+    ],
+    "反蒸馏": [
+      "HANDMADE",
+      "WALLFACER"
+    ],
+    "干饭": [
+      "TOKEN"
+    ]
+  },
+  "eggs": [
+    {
+      "id": "bigsleep_itself",
+      "when": {
+        "tagCountAtLeast": {
+          "tag": "躺",
+          "count": 5
+        }
+      },
+      "override": "BIGTHEORY",
+      "badge": "全选最躺平。你不是在测理论，你就是理论本身。"
+    },
+    {
+      "id": "silicon_spy",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "identityOption": "D"
+              },
+              {
+                "answerSpeedLt": 45
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "answerSpeedLt": 45
+              },
+              {
+                "tagCountAtLeast": {
+                  "tag": "卷",
+                  "count": 4
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "override": "SILICON",
+      "badge": "答太快 + 卷度爆表。你的答案过于高效，疑似非碳基。"
+    },
+    {
+      "id": "night_badge",
+      "when": {
+        "localHourBetween": [
+          0,
+          5
+        ]
+      },
+      "badge": "检测到样本于凌晨受测，睡眠债 +2h。怀民亦未寝——你就是被苏轼半夜叫醒的倒霉蛋。"
+    },
+    {
+      "id": "agi_era",
+      "when": {
+        "all": [
+          {
+            "qOption": {
+              "q": "q01",
+              "option": "C"
+            }
+          },
+          {
+            "tagCountAtLeast": {
+              "tag": "嘉豪",
+              "count": 2
+            }
+          }
+        ]
+      },
+      "variantOf": "JIAHAO",
+      "badge": "AGI 元年：I've completely solved AI。代码呢？Coming Soon。"
+    }
+  ],
+  "scoringLog": {
+    "base": [
+      "初始化碳基样本…",
+      "加载睡眠权重…",
+      "清空上下文…",
+      "运行 REM 采样…",
+      "对齐碳基样本…",
+      "评测完成。"
+    ],
+    "identityLines": {
+      "worker": "检测到 on-call 未读… 睡眠债 +1h",
+      "student": "检测到导师已读不回… 睡眠债 +0.5h",
+      "K12": "检测到班主任在窗外… 睡眠债 +0.5h",
+      "home": "检测到床体吸附力 +1… 已连续躺平",
+      "general": "检测到本体 Mac mini 在线 7×24… 你 TMD 不睡觉的吗"
+    },
+    "distillLine": "检测到经验已打包… 舍利子生成中",
+    "lateNightLine": "检测到样本于凌晨 {hour} 点受测… 睡眠债 +2h",
+    "durationMs": 2800
+  },
+  "result": {
+    "rivalBest": "最佳睡眠搭子",
+    "rivalWorst": "最差睡眠搭子",
+    "stamp": "已通过",
+    "sectionMetrics": "伪指标 / PSEUDO-METRICS",
+    "fullTitle": "完整人格评语（长版）",
+    "fullAnswerLabel": "你的答卷",
+    "btnRetake": "再测一次",
+    "btnMethod": "查看玩法与免责",
+    "btnFull": "展开完整报告",
+    "btnFold": "收起完整报告",
+    "identityNames": {
+      "worker": "碳基打工人",
+      "student": "学生实验体",
+      "home": "尊贵家里蹲",
+      "general": "本体是 Mac mini"
+    },
+    "toastSavedTouch": "长按上方图片保存到相册",
+    "toastSavedDesktop": "右键图片另存，或点下方下载 PNG",
+    "toastCopied": "测试入口已复制，答案和结果留在你这里。"
+  },
+  "site": {
+    "footer": "BigSleep Bench · BSTI · 不算命，算觉"
+  },
+  "method": {
+    "title": "大睡人格测试说明",
+    "subtitle": "Big Sleep Type Indicator",
+    "sections": [
+      {
+        "heading": "0 · 前置声明",
+        "body": [
+          "BSTI 是一项基于「大睡理论」的娱乐性格测试。文中的鉴定书、编号和各项指标均为虚构。"
+        ]
+      },
+      {
+        "heading": "1 · 大睡理论",
+        "body": [
+          "在模型能力持续提升的前提下，同一项工作，明天做可能比今天做更省力。由此得出大睡理论的基本主张——把更好的身体留给更强的模型。"
+        ]
+      },
+      {
+        "heading": "2 · 玩法",
+        "body": [
+          "共 15 道单选题，约 2–3 分钟。题目取材于日常作息、AI 使用习惯和工作学习里的那些瞬间。没有标准答案，选那个更像你的。另有隐藏款，撞上了算你运气好。"
+        ]
+      },
+      {
+        "heading": "3 · 计分与判定",
+        "body": [
+          "每个选项都偏向某几种人格，身份不同，偏向的权重也不同。最后从得分最高的三种里抽一个给你——抽签用的是你这份答卷，所以同一套答案重测，结果不变；想换个结果，就换几个答案。"
+        ]
+      },
+      {
+        "heading": "4 · 免责声明",
+        "body": [
+          "纯属娱乐，没有科学依据，也不是心理测评。别拿它当诊断、面试、相亲或人生判决书。"
+        ]
+      },
+      {
+        "heading": "5 · 致谢",
+        "body": [
+          "SBTI 原作者（B 站 @蛆肉儿串儿）及开源项目 ChuangBTI（MIT）。"
+        ]
+      }
+    ]
+  }
+}

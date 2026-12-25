@@ -1,0 +1,15 @@
+{
+  "name": "bsti-bigsleep",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BSTI · Big Sleep Type Indicator — 睡眠性格测试（纯属娱乐）",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/validate.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

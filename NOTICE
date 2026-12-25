@@ -1,0 +1,27 @@
+# NOTICE · 致谢与第三方许可
+
+本项目的原创代码、题库、人格文案、分享短稿和「枕头小队」角色图形按 `LICENSE` 中的 MIT 许可发布。MIT 允许使用、修改、再分发和商用，前提是保留版权与许可声明。
+
+## 创意与实现致谢
+
+- **SBTI 原作者**：B 站 @蛆肉儿串儿（UID 417038183）。本项目是睡眠 × AI 焦虑主题的独立戏仿，未使用 SBTI 原站源码。
+- **ChuangBTI**（`ktwu01/ChuangBTI`，MIT）：数据驱动静态人格测试的结构参考与致谢。本公开目录未包含该项目源码副本；若后续引入其代码，需随附其原 MIT 许可与版权声明。
+- 结果卡的期刊、编号、DOI、系统自评、伪指标、审稿意见均为娱乐化戏仿，不对应真实机构、标准或出版物。
+
+## 第三方字体（SIL Open Font License 1.1）
+
+`public/fonts/*.woff2` 是结果卡 Canvas 的系统字体后备子集，仍按各自的 OFL 1.1 许可发布，不属于上面的 MIT 授权变更：
+
+| 文件 | 来源 |
+|---|---|
+| `bsti-serif-900.woff2` | Noto Serif SC 900 / Source Han Serif（© 2014–2021 Adobe） |
+| `bsti-sans-400.woff2`、`bsti-sans-700.woff2` | Noto Sans SC 400/700 / Noto Sans CJK（© 2014–2021 Adobe） |
+| `bsti-black-400.woff2` | Archivo Black（© 2017 The Archivo Black Project Authors） |
+| `bsti-georgia-700.woff2` | Gelasio 700（© 2018 The Gelasio Project Authors） |
+| `bsti-mono-400.woff2` | IBM Plex Mono 400（© 2017 IBM Corp.） |
+
+版权归属、来源链接与 OFL 1.1 全文见 `public/fonts/OFL.txt`；单文件构建 `dist/index.html` 也把全文内联进 `<template id="font-licenses">`。字体子集使用 `BSTI *` 系列名，不使用上游保留字体名；改文案后若新增子集外字符，需重新生成字体子集。
+
+## 角色图形
+
+`public/figures/*.png` 是自绘「枕头小队」的透明 PNG 成品，网页与结果卡直接使用这些 PNG；SVG 源文件与生成脚本不随本公开包发布。网页与结果卡不使用第三方角色的原形象、logo 或商标图样。
