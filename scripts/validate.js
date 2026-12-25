@@ -33,6 +33,15 @@ ok(config.site && config.site.url === QR_URL, `site.url 与二维码地址一致
 ok(Number.isInteger(QR_SIZE) && QR_SIZE >= 21 && QR_BITS.length === QR_SIZE * QR_SIZE && /^[01]+$/.test(QR_BITS), `二维码矩阵 ${QR_SIZE}×${QR_SIZE}`);
 ok(QR_QUIET === 4, '二维码静区 4 模块');
 ok(existsSync(path.join(root, 'public', 'qr.png')), 'public/qr.png 存在');
+
+console.log('· 学段');
+ok(
+  Array.isArray(config.quiz.stageChips) &&
+    config.quiz.stageChips.length > 0 &&
+    config.quiz.stageChips.every((c) => ['K12', 'college'].includes(config.quiz.stageToScene[c])),
+  `学段 chip ${config.quiz.stageChips.join(' / ')} 均映射到 K12 / college`
+);
+ok(['小学', '初中', '高中', '大学', '硕博'].every((k) => config.quiz.stageToScene[k]), '旧学段 key 仍可解析（会话兼容）');
 const regular = personalities.filter((p) => !p.hidden);
 const hidden = personalities.filter((p) => p.hidden);
 const LETTERS = 'ABCDEFGH';
