@@ -9,6 +9,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const license = await readFile(path.join(root, 'LICENSE'), 'utf8');
 const icon = await readFile(path.join(root, 'public/figures/bigsleep.png'), 'base64');
 const css = await readFile(path.join(root, 'src/style.css'), 'utf8');
+const cfg = JSON.parse(await readFile(path.join(root, 'data/config.json'), 'utf8'));
+const qrSrc = await readFile(path.join(root, 'src/qr-url.js'), 'utf8');
+if (!qrSrc.includes(`QR_URL = ${JSON.stringify(cfg.site && cfg.site.url)}`)) {
+  throw new Error('src/qr-url.js 与 data/config.json 的 site.url 不一致：先运行 npm run qr');
+}
 const fontLicense = (await readFile(path.join(root, 'public/fonts/OFL.txt'), 'utf8'))
   .replace(/&/g, '&amp;')
   .replace(/</g, '&lt;');

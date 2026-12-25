@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { score } from '../src/engine.js';
 import { resolveScene, optionTargets } from '../src/router.js';
+import { QR_URL, QR_SIZE, QR_QUIET, QR_BITS } from '../src/qr-url.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const load = async (f) => JSON.parse(await readFile(path.join(root, 'data', f), 'utf8'));
@@ -26,6 +27,12 @@ const codes = new Set(personalities.map((p) => p.code));
 ok(config.landing.examples.length > 0 && config.landing.examples.every(code =>
   personalities.some(p => p.code === code && !p.hidden && p.intro && p.cn)
 ), '首页首批人格与金句有效');
+
+console.log('· 二维码');
+ok(config.site && config.site.url === QR_URL, `site.url 与二维码地址一致（${QR_URL}）`);
+ok(Number.isInteger(QR_SIZE) && QR_SIZE >= 21 && QR_BITS.length === QR_SIZE * QR_SIZE && /^[01]+$/.test(QR_BITS), `二维码矩阵 ${QR_SIZE}×${QR_SIZE}`);
+ok(QR_QUIET === 4, '二维码静区 4 模块');
+ok(existsSync(path.join(root, 'public', 'qr.png')), 'public/qr.png 存在');
 const regular = personalities.filter((p) => !p.hidden);
 const hidden = personalities.filter((p) => p.hidden);
 const LETTERS = 'ABCDEFGH';

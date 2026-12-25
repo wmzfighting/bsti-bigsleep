@@ -14,8 +14,12 @@
 <p align="center"><strong>AI 都替你干活了，你怎么还没睡？</strong></p>
 
 <p align="center">
-  <a href="https://gicp.fun/s/89q167"><strong>▶ 在线测试（国内入口）</strong></a><br>
+  <a href="https://bsti-bigsleep.gicp.fun/"><strong>▶ 在线测试（国内入口）</strong></a><br>
   <a href="https://wmzfighting.github.io/bsti-bigsleep/">备用入口 · GitHub Pages</a>
+</p>
+
+<p align="center">
+  <a href="https://bsti-bigsleep.gicp.fun/"><img src="public/qr.png" width="124" alt="扫码打开 BSTI 大睡人格测试"></a>
 </p>
 
 > 把更好的身体留给更强的模型。  
@@ -65,7 +69,7 @@
 
 - **34 种人格** — 32 常规 + 2 隐藏，每种都有独立形象、金句、评语、伪指标和睡眠搭子
 - **15 题 2–3 分钟** — 没有标准答案，选那个更像你的
-- **三款结果卡** — 档案 / 海报 / 鉴定书，随时切换
+- **三款结果卡** — 档案 / 海报 / 鉴定书，带可扫二维码，随时切换
 - **藏了东西** — 隐藏人格和徽章，触发条件不公开
 - **单文件离线** — `dist/index.html` 约 1.3MB，双击即玩，不联网
 
@@ -93,9 +97,9 @@ npm test        # 校验题库 / 人格可达性 / 配图 / 彩蛋
 | `data/questions.json`     | 15 道题、选项、每个人格指向、场景换皮                    |
 | `data/personalities.json` | 人格：词码 / 中文名 / 金句 / 评语 / 伪指标 / 睡眠搭子 / 权重 |
 | `data/share-copy.json`    | 三款结果卡上的短文案                              |
-| `data/config.json`        | 首页文案、计分参数、彩蛋条件、玩法说明、免责声明                |
+| `data/config.json`        | 站点地址 `site.url`、首页文案、计分参数、彩蛋条件、玩法说明、免责声明           |
 
-改完跑 `npm test`，它会检查题数与题型、人格是否全部可达、对家引用是否存在、配图是否齐全、彩蛋能否触发。
+改完跑 `npm test`，它会检查题数与题型、人格是否全部可达、对家引用是否存在、配图是否齐全、彩蛋能否触发。改了 `site.url` 的话先跑 `npm run qr` 重新生成结果卡二维码与 `public/qr.png`，再 `npm run build`。
 
 ## 项目结构
 
@@ -103,7 +107,7 @@ npm test        # 校验题库 / 人格可达性 / 配图 / 彩蛋
 bsti-bigsleep/
 ├── data/            # 内容层：题目 / 人格 / 分享文案 / 配置
 ├── src/             # 引擎与界面（原生 JS，无框架）
-├── public/          # 角色 PNG + 结果卡后备字体（OFL）
+├── public/          # 角色 PNG + 二维码 + 结果卡后备字体（OFL）
 ├── scripts/         # build.mjs（单文件构建）· validate.js（npm test）
 ├── dist/index.html  # 构建产物：单文件网页
 └── examples/        # README 用的截图

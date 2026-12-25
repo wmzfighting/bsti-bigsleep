@@ -719,9 +719,9 @@ function renderResult() {
 }
 
 // 结果卡缓存：同结果 + 同款式只画一次；预览与保存共用同一张渲染结果。
-// 正式公开入口和二维码生成库接入前，任何情况下都不画占位码。
+// 站点地址来自 data/config.json 的 site.url，对应二维码矩阵由 scripts/make-qr.mjs 生成。
 function v2QrMode() {
-  return 'none';
+  return cfg.site && cfg.site.url ? 'qr' : 'none';
 }
 
 function getCardCanvas(res, style) {

@@ -291,6 +291,7 @@
     "toastCopied": "测试入口已复制，答案和结果留在你这里。"
   },
   "site": {
+    "url": "https://bsti-bigsleep.gicp.fun/",
     "footer": "BigSleep Bench · BSTI · 不算命，算觉"
   },
   "method": {

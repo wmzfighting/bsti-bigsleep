@@ -3403,6 +3403,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       toastCopied: "测试入口已复制，答案和结果留在你这里。"
     },
     site: {
+      url: "https://bsti-bigsleep.gicp.fun/",
       footer: "BigSleep Bench · BSTI · 不算命，算觉"
     },
     method: {
@@ -3907,6 +3908,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     ).then(() => true);
     return loadPromise;
   }
+
+  // src/qr-url.js
+  var QR_SIZE = 29;
+  var QR_QUIET = 4;
+  var QR_BITS = "1111111011100100101100111111110000010001100111110001000001101110101111010111111010111011011101010110000001010101110110111010000000101010001011101100000101101001011110010000011111111010101010101010111111100000000111101100101000000000010101111011101010000111011010111000100000010001001100010100011110000100111011101001110010011000101010000111111101100111111101101000111000110000010111100101111101101110101010001001101101101111000110000110111010100111010011000110000111111010110111010101010000000010000010100101111000110001111001001000001101100001001111100101001101100100111000101000100001110001101110001111101100000000010100010100110001000111111110101010001100101011110100000101010011100001000101011011101001011101111011111101110111010110011111101111011001101110100011011000111000110011000001010011000110111110001011111110011000010100110010010";
 
   // data/share-copy.json
   var share_copy_default = {
@@ -5003,29 +5009,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const bTop = cy - blockH / 2;
     txt(ctx, brand, x, baseTop(bTop, sh, strongF), strongF, color, "left");
     txt(ctx, disclaimer, x, baseTop(bTop + sh + gap, ph, pF), pF, color, "left");
-    if (qrMode !== "placeholder") return;
-    const qrSize = 92;
-    const qrX = right - qrSize;
-    const qrY = cy - qrSize / 2;
+    if (qrMode !== "qr") return;
+    const M = 2.5;
+    const qrPx = (QR_SIZE + QR_QUIET * 2) * M;
+    const qrX = right - qrPx;
+    const qrY = Math.round(cy - qrPx / 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(qrX, qrY, qrPx, qrPx);
+    ctx.fillStyle = color;
+    const ox = qrX + QR_QUIET * M;
+    const oy = qrY + QR_QUIET * M;
+    for (let r = 0; r < QR_SIZE; r++) {
+      const row = r * QR_SIZE;
+      for (let c = 0; c < QR_SIZE; c++) {
+        if (QR_BITS.charCodeAt(row + c) === 49) ctx.fillRect(ox + c * M, oy + r * M, M, M);
+      }
+    }
     const scanF = { size: 16, fam: F.sans };
-    const scanRight = qrX - 13;
     const lh = 25.6;
+    const scanRight = qrX - 12;
     const scanTop = cy - lh;
     txt(ctx, "扫码测测", scanRight, baseTop(scanTop, lh, scanF), scanF, color, "right");
     txt(ctx, "你的睡眠人格 →", scanRight, baseTop(scanTop + lh, lh, scanF), scanF, color, "right");
-    ctx.save();
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(qrX, qrY, qrSize, qrSize);
-    ctx.strokeStyle = "#928975";
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 3]);
-    ctx.strokeRect(qrX + 0.5, qrY + 0.5, qrSize - 1, qrSize - 1);
-    ctx.restore();
-    const qrF = { size: 15, fam: F.sans };
-    const qlh = fm(qrF).a + fm(qrF).d;
-    const qcx = qrX + qrSize / 2;
-    txt(ctx, "二维码", qcx, baseCenter(cy - qlh / 2, qrF), qrF, "#716954", "center");
-    txt(ctx, "预留位", qcx, baseCenter(cy + qlh / 2, qrF), qrF, "#716954", "center");
   }
   function drawCardA(ctx, m, img, opts, qa) {
     const X = 32;
@@ -5921,7 +5926,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   }
   function v2QrMode() {
-    return "none";
+    return cfg.site && cfg.site.url ? "qr" : "none";
   }
   function getCardCanvas(res, style) {
     const key = [res.personality.code, style, res.pct, res.hits, res.total, res.seedLabel, res.hidden ? "h" : "", v2QrMode()].join("|");

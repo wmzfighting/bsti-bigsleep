@@ -3,6 +3,7 @@
 // 抬头与首页统一：BSTI + 黑块「大睡人格测试」+ 编号 + zzz。
 import { figureSrc } from './figures.js';
 import { ensureCardFonts } from './fonts-embed.js';
+import { QR_SIZE, QR_QUIET, QR_BITS } from './qr-url.js';
 import SHARE_COPY from '../data/share-copy.json';
 
 export const STYLES = {
@@ -456,31 +457,30 @@ function drawFooter(ctx, { x, right, top, h, color, brand, disclaimer, qrMode })
   txt(ctx, brand, x, baseTop(bTop, sh, strongF), strongF, color, 'left');
   txt(ctx, disclaimer, x, baseTop(bTop + sh + gap, ph, pF), pF, color, 'left');
 
-  if (qrMode !== 'placeholder') return;
-  const qrSize = 92;
-  const qrX = right - qrSize;
-  const qrY = cy - qrSize / 2;
+  if (qrMode !== 'qr') return;
+  // 站点固定二维码：29×29 模块 + 4 模块静区，2.5 逻辑像素/模块（1200×1600 导出即 5px/模块，整数格）
+  const M = 2.5;
+  const qrPx = (QR_SIZE + QR_QUIET * 2) * M; // 92.5
+  const qrX = right - qrPx;
+  const qrY = Math.round(cy - qrPx / 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(qrX, qrY, qrPx, qrPx);
+  ctx.fillStyle = color;
+  const ox = qrX + QR_QUIET * M;
+  const oy = qrY + QR_QUIET * M;
+  for (let r = 0; r < QR_SIZE; r++) {
+    const row = r * QR_SIZE;
+    for (let c = 0; c < QR_SIZE; c++) {
+      if (QR_BITS.charCodeAt(row + c) === 49) ctx.fillRect(ox + c * M, oy + r * M, M, M);
+    }
+  }
+
   const scanF = { size: 16, fam: F.sans };
-  const scanRight = qrX - 13;
   const lh = 25.6;
+  const scanRight = qrX - 12;
   const scanTop = cy - lh;
   txt(ctx, '扫码测测', scanRight, baseTop(scanTop, lh, scanF), scanF, color, 'right');
   txt(ctx, '你的睡眠人格 →', scanRight, baseTop(scanTop + lh, lh, scanF), scanF, color, 'right');
-
-  ctx.save();
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(qrX, qrY, qrSize, qrSize);
-  ctx.strokeStyle = '#928975';
-  ctx.lineWidth = 1;
-  ctx.setLineDash([4, 3]);
-  ctx.strokeRect(qrX + 0.5, qrY + 0.5, qrSize - 1, qrSize - 1);
-  ctx.restore();
-
-  const qrF = { size: 15, fam: F.sans };
-  const qlh = fm(qrF).a + fm(qrF).d;
-  const qcx = qrX + qrSize / 2;
-  txt(ctx, '二维码', qcx, baseCenter(cy - qlh / 2, qrF), qrF, '#716954', 'center');
-  txt(ctx, '预留位', qcx, baseCenter(cy + qlh / 2, qrF), qrF, '#716954', 'center');
 }
 
 // ---------- 三款布局 ----------
